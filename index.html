@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; font-family: system-ui, sans-serif; color: #fff;
+           background: linear-gradient(135deg, #4f46e5, #ec4899); overflow: hidden; }
+    h1 { font-size: 4rem; margin: 0 0 2rem; animation: float 2.5s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-20px); } }
+    .spin { animation: spin 0.8s ease-in-out; }
+    @keyframes spin { to { transform: rotate(360deg) scale(1.2); } }
+    button { padding: 0.9rem 2rem; font-size: 1.1rem; border: none; border-radius: 999px;
+             background: #fff; color: #4f46e5; cursor: pointer; transition: transform 0.2s; }
+    button:hover { transform: scale(1.08); }
+    .dot { position: absolute; width: 12px; height: 12px; border-radius: 50%;
+           pointer-events: none; animation: burst 1s ease-out forwards; }
+    @keyframes burst { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <h1 id="title">Hello, World! 👋</h1>
+  <button id="btn">Click me</button>
+  <script>
+    const title = document.getElementById('title');
+    const greetings = ['Hello, World! 👋', 'Hola, Mundo! 🌍', 'Namaste, Duniya! 🙏', 'Bonjour, le Monde! ✨'];
+    let i = 0;
+    document.getElementById('btn').addEventListener('click', (e) => {
+      i = (i + 1) % greetings.length;
+      title.textContent = greetings[i];
+      title.classList.remove('spin'); void title.offsetWidth; title.classList.add('spin');
+      for (let n = 0; n < 12; n++) {                       // confetti burst
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+        dot.style.background = `hsl(${Math.random() * 360}, 90%, 65%)`;
+        dot.style.setProperty('--x', (Math.random() - 0.5) * 300 + 'px');
+        dot.style.setProperty('--y', (Math.random() - 0.5) * 300 + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
